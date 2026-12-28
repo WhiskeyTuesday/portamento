@@ -58,7 +58,7 @@ README: https://portamento.drewschorno.com/README.md
 - `<pt-row>` — Side-by-side columns (`stack-below="phone"`, `wrap`, `row-gap`). Nest `<pt-row cols="1..6" wrap>` inside `<pt-row>` to share the parent's column tracks via CSS `subgrid` — children keep using real page column numbers (`cols="2..6"`, `cols="7..12"`) and each nested row stacks as a cohesive group on mobile.
 
 ### Optional Extras
-- `<pt-filmstrip src="..." frames="8" fps="10" fit="cover">` — Sprite-sheet animation. Add `scrub` to play frames with scroll (`columns="4"` for grids), `shuffle` for non-repeating flicker, `jitter` for subtle hand-drawn shake.
+- `<pt-filmstrip src="..." frames="8" fps="10" fit="cover">` — Sprite-sheet animation. Add `scrub` to play frames with scroll (`columns="4"` for grids), `shuffle` for non-repeating flicker, `jitter` (and optional `jitter-fps="12"` to decouple gate weave from slow `fps`/scrub), `crossfade` (or `crossfade="0.4"`) for dip-free dissolves between frames.
 - `<pt-scroll-nag delay="3s">Scroll</pt-scroll-nag>` — Fixed bottom-center scroll nudge with cascading chevrons; waits `delay` (`3000`/`"3s"`), appears only when the page is scrollable and `scrollY <= threshold` (`0`), and slides away as soon as the reader scrolls. Style via `--pt-nag-bg`, `--pt-nag-color`, `--pt-nag-duration`.
 - `<pt-text strokes="marker|pen|watercolor|tape|paper" color="#..." stagger="1.2" reveal="wipe|fade|none" ink>` — Gives each wrapped line its own non-repeating brush stroke or paper/tape strip (requires `dist/text.js`).
 - `<pt-surface kind="paper:cream|kraft|washi|newsprint|black|tape" edge="torn|cut" pad="base|lg|xl|2xl" reveal="wipe|fade|none">` — Torn/cut paper or masking tape container (requires `dist/text.js`).

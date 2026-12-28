@@ -325,6 +325,8 @@ Plays a sprite sheet (vertical strip or 2D grid) on a clock (`fps`), shuffled vi
 | `scrubTimeline` | `scrub-timeline` | `--pt-scrub-timeline` | `string` | `view()` (pinned: `--pt-frame`) | Timeline when `scrub` is enabled |
 | `shuffle` | `shuffle` | — | `boolean \| number \| string` | `false` | Plays a seeded Eulerian circuit across every frame pair (non-repeating flicker; pass a number for a distinct seed) |
 | `jitter` | `jitter` | — | `boolean \| number \| string` | `false` | Flipbook-style per-step frame misalignment (subtle x/y nudge + micro-rotation on a prime 17-step cycle). `true` = strength `1`, or pass a number (`0.5`, `2`, etc.) |
+| `jitterFps` | `jitter-fps` | `--pt-jitter-fps` | `number \| string` | `fps` | Independent playback rate (fps) for `jitter` gate weave so slow crossfades or scrubbed strips can boil at 12–16fps |
+| `crossfade` | `crossfade` | `.pt-filmstrip--crossfade` | `boolean \| number \| string` | `false` | Dissolves smoothly between adjacent frames using `plus-lighter` inside an isolated stacking context (zero midpoint opacity dip on opaque and transparent sprites). `true` dissolves across 100% of each interval; pass `0..1` (e.g. `"0.4"`) to hold each frame before dissolving |
 | `still` | `still` | `--pt-still` | `number \| string` | `0` | 0-based frame index displayed when `prefers-reduced-motion: reduce` is active |
 
 ---

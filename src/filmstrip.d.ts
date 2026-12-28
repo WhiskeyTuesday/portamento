@@ -36,6 +36,15 @@ export interface FilmstripOptions {
    * `true` = default strength (`1`), or pass a number to scale (e.g. `0.5`, `2`).
    */
   jitter?: boolean | number | string;
+  /** Independent playback rate (fps) for `jitter` gate weave (defaults to `fps`). */
+  jitterFps?: number | string;
+  /**
+   * Smoothly crossfade between adjacent frames using `plus-lighter` inside an
+   * isolated stacking context (zero midpoint opacity dip on opaque and
+   * transparent sprites). `true` dissolves across 100% of each frame interval;
+   * pass a fraction `0..1` (e.g. `0.4`) to hold each frame before dissolving.
+   */
+  crossfade?: boolean | number | string;
   /** The frame shown with reduced motion (0, the first). */
   still?: number | string;
 }

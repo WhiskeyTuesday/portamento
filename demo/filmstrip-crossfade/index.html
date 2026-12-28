@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-pt-widths="phone:720">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portamento — Filmstrip Crossfade Test</title>
+    <link rel="stylesheet" href="../../dist/portamento.css" />
+    <style>
+      :root {
+        --bg: #111318;
+        --panel: #191d26;
+        --ink: #f1efe8;
+        --muted: #98a2b3;
+        --accent: #ffde59;
+        --pt-body-width: min(68rem, 92vw);
+        --pt-col-gap: 1.25rem;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        overflow-x: clip;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      .band {
+        padding-block: 4rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin: 0 0 0.35rem;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 1.5rem;
+        max-width: 52rem;
+        line-height: 1.55;
+      }
+      .env-badge {
+        display: inline-block;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.78rem;
+        padding: 0.35rem 0.7rem;
+        background: #232836;
+        border: 1px solid #353d52;
+        color: var(--accent);
+        border-radius: 4px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid #2a3040;
+        border-radius: 8px;
+        padding: 1rem;
+      }
+      .card-label {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.78rem;
+        color: var(--accent);
+        margin-bottom: 0.35rem;
+      }
+      .card-sub {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin: 0 0 0.85rem;
+        line-height: 1.4;
+      }
+      .checker {
+        background-image:
+          linear-gradient(45deg, #2d3342 25%, transparent 25%),
+          linear-gradient(-45deg, #2d3342 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #2d3342 75%),
+          linear-gradient(-45deg, transparent 75%, #2d3342 75%);
+        background-size: 24px 24px;
+        background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+        background-color: #1b202c;
+        border-radius: 6px;
+        padding: 0.75rem;
+      }
+      .pinned-overlay {
+        background: rgb(17 19 24 / 0.78);
+        border: 1px solid rgb(255 255 255 / 0.16);
+        backdrop-filter: blur(6px);
+        padding: 1.4rem 1.8rem;
+        border-radius: 8px;
+      }
+      code {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.88em;
+        background: rgb(255 255 255 / 0.08);
+        padding: 0.1em 0.35em;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <pt-scroll-nag delay="2s">Scroll</pt-scroll-nag>
+
+    <!-- HEADER -->
+    <pt-frame class="band">
+      <pt-layer cols="body">
+        <h1>&lt;pt-filmstrip crossfade&gt; Test Bench</h1>
+        <p class="lead">
+          Tests dip-free frame crossfading (<code>isolation: isolate</code> +
+          <code>mix-blend-mode: plus-lighter</code>) across clock mode, hold-then-dissolve
+          fractions, <code>shuffle</code>, <code>jitter</code>, transparent alpha cutouts,
+          2D grids, and <code>scrub</code> (including Safari's JS scrub fallback).
+        </p>
+        <span class="env-badge" id="envBadge">detecting browser…</span>
+      </pt-layer>
+    </pt-frame>
+
+    <!-- 1. CLOCK MODE COMPARISON -->
+    <pt-frame class="band">
+      <pt-layer cols="body">
+        <h2>1. Clock Mode (<code>fps="0.8"</code>)</h2>
+        <p class="lead">Side-by-side comparison of hard cut vs continuous dissolve vs hold-then-dissolve.</p>
+      </pt-layer>
+      <pt-row wrap stack-below="phone" row-gap="1.25rem">
+        <pt-layer cols="1..4">
+          <div class="card">
+            <div class="card-label">no crossfade (baseline)</div>
+            <p class="card-sub">Standard hard step cut between frames.</p>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" fps="0.8"></pt-filmstrip>
+          </div>
+        </pt-layer>
+        <pt-layer cols="5..8">
+          <div class="card">
+            <div class="card-label">crossfade (1.0)</div>
+            <p class="card-sub">Continuous linear dissolve across 100% of each frame interval.</p>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" fps="0.8" crossfade></pt-filmstrip>
+          </div>
+        </pt-layer>
+        <pt-layer cols="9..12">
+          <div class="card">
+            <div class="card-label">crossfade="0.35"</div>
+            <p class="card-sub">Holds each frame crisp for 65%, dissolves over the final 35%.</p>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" fps="0.8" crossfade="0.35"></pt-filmstrip>
+          </div>
+        </pt-layer>
+      </pt-row>
+    </pt-frame>
+
+    <!-- 2. SHUFFLE & JITTER -->
+    <pt-frame class="band">
+      <pt-layer cols="body">
+        <h2>2. With <code>shuffle</code> &amp; <code>jitter</code> (<code>fps="1.2"</code>)</h2>
+        <p class="lead">Verifying Eulerian non-repeating sequences and 17-step flipbook gate weave with crossfade.</p>
+      </pt-layer>
+      <pt-row wrap stack-below="phone" row-gap="1.25rem">
+        <pt-layer cols="1..4">
+          <div class="card">
+            <div class="card-label">crossfade + shuffle="7"</div>
+            <p class="card-sub">Every pair transition once, dissolved smoothly.</p>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" fps="1.2" crossfade shuffle="7"></pt-filmstrip>
+          </div>
+        </pt-layer>
+        <pt-layer cols="5..8">
+          <div class="card">
+            <div class="card-label">crossfade + jitter="0.8" jitter-fps="12"</div>
+            <p class="card-sub">12fps 16mm gate weave decoupled from the 1.2fps dissolve.</p>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" fps="1.2" crossfade jitter="0.8" jitter-fps="12"></pt-filmstrip>
+          </div>
+        </pt-layer>
+        <pt-layer cols="9..12">
+          <div class="card">
+            <div class="card-label">crossfade="0.5" + shuffle="3" + jitter-fps="16"</div>
+            <p class="card-sub">All three combined with fast 16fps boil.</p>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" fps="1.2" crossfade="0.5" shuffle="3" jitter="0.8" jitter-fps="16"></pt-filmstrip>
+          </div>
+        </pt-layer>
+      </pt-row>
+    </pt-frame>
+
+    <!-- 3. TRANSPARENT ALPHA CUTOUTS (MIDPOINT DIP TEST) -->
+    <pt-frame class="band">
+      <pt-layer cols="body">
+        <h2>3. Transparent Alpha Cutouts (Zero-Dip Check)</h2>
+        <p class="lead">
+          Watch the white center circle over the dark checkerboard: with <code>isolation: isolate</code> +
+          <code>plus-lighter</code>, the overlapping center stays 100% opaque at the 50% midpoint while
+          the outer spikes dissolve cleanly.
+        </p>
+      </pt-layer>
+      <pt-row wrap stack-below="phone" row-gap="1.25rem">
+        <pt-layer cols="1..6">
+          <div class="card">
+            <div class="card-label">alpha strip + crossfade</div>
+            <div class="checker">
+              <pt-filmstrip src="./strip-alpha.svg" frames="6" fps="0.7" crossfade></pt-filmstrip>
+            </div>
+          </div>
+        </pt-layer>
+        <pt-layer cols="7..12">
+          <div class="card">
+            <div class="card-label">alpha strip + crossfade + shuffle + jitter-fps="12"</div>
+            <div class="checker">
+              <pt-filmstrip src="./strip-alpha.svg" frames="6" fps="0.9" crossfade="0.6" shuffle="11" jitter="0.8" jitter-fps="12"></pt-filmstrip>
+            </div>
+          </div>
+        </pt-layer>
+      </pt-row>
+    </pt-frame>
+
+    <!-- 4. IN-FLOW SCRUB + CROSSFADE (1D STRIP & 3x3 GRID) -->
+    <pt-frame class="band">
+      <pt-layer cols="body">
+        <h2>4. In-Flow Scroll <code>scrub</code> + <code>crossfade</code></h2>
+        <p class="lead">Scroll slowly past these two cards—left is a 1D strip, right is a 3×3 2D grid.</p>
+      </pt-layer>
+      <pt-row stack-below="phone" row-gap="1.5rem">
+        <pt-layer cols="1..6">
+          <div class="card">
+            <div class="card-label">1D strip · scrub + crossfade · contain</div>
+            <pt-filmstrip src="./strip-opaque.svg" frames="6" scrub scrub-range="contain" crossfade></pt-filmstrip>
+          </div>
+        </pt-layer>
+        <pt-layer cols="7..12">
+          <div class="card">
+            <div class="card-label">3×3 grid (columns="3") · scrub + crossfade · contain</div>
+            <pt-filmstrip src="./grid-3x3.svg" frames="9" columns="3" scrub scrub-range="contain" crossfade></pt-filmstrip>
+          </div>
+        </pt-layer>
+      </pt-row>
+    </pt-frame>
+
+    <!-- 5. PINNED FULL-BLEED SCENE SCRUB + CROSSFADE + SHUFFLE -->
+    <pt-frame scene clip min-height="240lvh" style="margin-top: 4rem;">
+      <pt-layer pinned style="opacity: 1; z-index: 0;">
+        <pt-filmstrip
+          src="./grid-3x3.svg"
+          frames="9"
+          columns="3"
+          fit="cover"
+          scrub
+          scrub-range="contain"
+          crossfade
+          style="width: 100vw; height: 100lvh;"
+        ></pt-filmstrip>
+      </pt-layer>
+
+      <pt-layer cols="2..10" align-y="0.5" min-height="80lvh" style="position: relative; z-index: 1;">
+        <div class="pinned-overlay">
+          <h2>5. Pinned Full-Bleed Scene (<code>scrub + crossfade</code>)</h2>
+          <p class="lead" style="margin-bottom: 0;">
+            240lvh pinned runway scrubbing all 9 frames of the 3×3 grid with continuous crossfade.
+            In Safari this exercises the JS scrub fallback (<code>--_pt-scrub-mix</code>).
+          </p>
+        </div>
+      </pt-layer>
+
+      <pt-layer cols="3..9" align-y="0.5" min-height="80lvh" style="position: relative; z-index: 1;">
+        <div class="pinned-overlay">
+          <p class="lead" style="margin-bottom: 0;">
+            Halfway through the 3×3 dissolve — frames should blend without snapping or flashing.
+          </p>
+        </div>
+      </pt-layer>
+
+      <pt-layer cols="2..10" align-y="0.5" min-height="80lvh" style="position: relative; z-index: 1;">
+        <div class="pinned-overlay">
+          <p class="lead" style="margin-bottom: 0;">
+            End of scene — lands cleanly on <code>F9/9</code> with no wrap back to <code>F1/9</code>.
+          </p>
+        </div>
+      </pt-layer>
+    </pt-frame>
+
+    <pt-frame class="band" min-height="50lvh">
+      <pt-layer cols="body" align-y="0.5">
+        <p class="lead">End of test bench.</p>
+      </pt-layer>
+    </pt-frame>
+
+    <script src="../../dist/portamento.js"></script>
+    <script>
+      if (window.portamento) {
+        portamento.initFallback();
+        portamento.keepPlaceOnResize();
+      }
+      const badge = document.getElementById("envBadge");
+      const supportsTimeline = typeof CSS !== "undefined" && CSS.supports("animation-timeline", "view()");
+      const supportsPlusLighter = typeof CSS !== "undefined" && CSS.supports("mix-blend-mode", "plus-lighter");
+      const safariJs = document.querySelector(".pt-filmstrip--scrub-js") != null;
+      badge.textContent =
+        `view-timeline: ${supportsTimeline ? "native" : "fallback"} · ` +
+        `plus-lighter: ${supportsPlusLighter ? "yes" : "no"} · ` +
+        `scrub mode: ${safariJs ? "Safari JS driver" : "CSS scroll timeline"}`;
+    </script>
+  </body>
+</html>

@@ -40,7 +40,7 @@ Portamento is built around **4 core layout & motion primitives** and **4 optiona
 
 | Optional tactile | HTML | React / Svelte | What it does |
 | --- | --- | --- | --- |
-| **Filmstrip** | `<pt-filmstrip>` | `<Filmstrip>` | Plays vertical strips or 2D sprite grids (`columns`) in CSS — loops, `shuffle` (non-repeating Eulerian circuit), `jitter` (flipbook gate weave), or `scrub` driven by scroll. |
+| **Filmstrip** | `<pt-filmstrip>` | `<Filmstrip>` | Plays vertical strips or 2D sprite grids (`columns`) in CSS — loops, `shuffle` (non-repeating Eulerian circuit), `jitter` (flipbook gate weave), `crossfade` (dip-free dissolve between frames), or `scrub` driven by scroll. |
 | **Text** | `<pt-text>` | `<Text>` | Type scale + hand-drawn per-line strokes (`marker`, `pen`, `watercolor`, `tape`, `paper:<stock>`) + SVG printed `ink` filter. |
 | **Surface** | `<pt-surface>` | `<Surface>` | Dynamic torn or scissor-cut paper sheets (`white`, `cream`, `newsprint`, `kraft`, `washi`, `watercolor`, `recycled`, `black`) and layered masking tape boxes. |
 | **ScrollNag** | `<pt-scroll-nag>` | `<ScrollNag>` | Fixed bottom-center tab with cascading chevrons that appears after a delay (`delay="3s"`) while the reader is at the top of a scrollable page, then slides away as soon as they scroll. |

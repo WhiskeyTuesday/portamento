@@ -1025,6 +1025,8 @@ pt-frame[clip] {
  *                  --pt-loops (1) times across it
  *   --pt-still     the frame shown with reduced motion (0, the first)
  *   shuffle        every transition between two frames once, in random order
+ *   crossfade      dissolve smoothly between adjacent frames (true = 100% of
+ *                  each frame interval, or 0..1 to hold then dissolve)
  */
 
 :is(.pt-filmstrip, pt-filmstrip) {
@@ -1045,7 +1047,7 @@ pt-frame[clip] {
   animation-name: var(--_pt-film-keyframes, pt-filmstrip), var(--_pt-jitter-keyframes, none);
   animation-duration:
     calc(var(--_pt-film-length, var(--pt-frames, 1)) / var(--pt-fps, 10) * 1s),
-    calc(var(--_pt-jitter-length, 17) / var(--pt-fps, 10) * 1s);
+    calc(var(--_pt-jitter-length, 17) / var(--pt-jitter-fps, var(--pt-fps, 10)) * 1s);
   animation-timing-function: var(--_pt-film-ease, steps(var(--pt-frames, 1), jump-none)), step-end;
   animation-iteration-count: infinite, infinite;
 }
@@ -1060,13 +1062,23 @@ pt-frame[clip] {
   to { background-position-x: 100%; }
 }
 
+@keyframes pt-filmstrip-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes pt-filmstrip-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* 2D full sprite grid (frames divisible by columns): pure CSS two-axis stepping */
 :is(.pt-filmstrip--grid, pt-filmstrip[columns]:not([columns="1"])):not(.pt-filmstrip--seq)::before {
   animation-name: pt-filmstrip, pt-filmstrip-x, var(--_pt-jitter-keyframes, none);
   animation-duration:
     calc(var(--pt-frames, 1) / var(--pt-fps, 10) * 1s),
     calc(var(--_pt-cols) / var(--pt-fps, 10) * 1s),
-    calc(var(--_pt-jitter-length, 17) / var(--pt-fps, 10) * 1s);
+    calc(var(--_pt-jitter-length, 17) / var(--pt-jitter-fps, var(--pt-fps, 10)) * 1s);
   animation-timing-function:
     steps(var(--_pt-rows), jump-none),
     steps(var(--_pt-cols), jump-none),
@@ -1074,8 +1086,46 @@ pt-frame[clip] {
   animation-iteration-count: infinite, infinite, infinite;
 }
 
+/* Crossfade: ::before (even frames) and ::after (odd frames) each run ONE
+   unified keyframe animation containing both background-position and opacity.
+   Locking both properties to the same clock prevents phase drift in Safari,
+   and switching background-position inside an opacity: 0 valley prevents any
+   1-frame flash. plus-lighter inside isolation: isolate gives exact (1-t)A+tB
+   with zero midpoint dip on both opaque and transparent sprites. */
+.pt-filmstrip--crossfade {
+  isolation: isolate;
+}
+
+.pt-filmstrip--crossfade::before {
+  animation-name:
+    var(--_pt-film-keyframes, pt-filmstrip),
+    var(--_pt-jitter-keyframes, none);
+  animation-duration:
+    calc(var(--_pt-film-length, var(--pt-frames, 1)) / var(--pt-fps, 10) * 1s),
+    calc(var(--_pt-jitter-length, 17) / var(--pt-jitter-fps, var(--pt-fps, 10)) * 1s);
+  animation-timing-function: linear, step-end;
+  animation-iteration-count: infinite, infinite;
+}
+
+.pt-filmstrip--crossfade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pt-src, none) 0 0 / calc(var(--_pt-cols) * 100%) calc(var(--_pt-rows) * 100%) no-repeat;
+  mix-blend-mode: plus-lighter;
+  animation-name:
+    var(--_pt-film-next-keyframes, pt-filmstrip),
+    var(--_pt-jitter-keyframes, none);
+  animation-duration:
+    calc(var(--_pt-film-length, var(--pt-frames, 1)) / var(--pt-fps, 10) * 1s),
+    calc(var(--_pt-jitter-length, 17) / var(--pt-jitter-fps, var(--pt-fps, 10)) * 1s);
+  animation-timing-function: linear, step-end;
+  animation-iteration-count: infinite, infinite;
+}
+
 /* off the screen: still (clock-driven only; scrubbed strips follow scroll) */
-:is(.pt-filmstrip, pt-filmstrip)[data-pt-paused]:not(.pt-filmstrip--scrub, [scrub]:not([scrub="false"]))::before {
+:is(.pt-filmstrip, pt-filmstrip)[data-pt-paused]:not(.pt-filmstrip--scrub, [scrub]:not([scrub="false"]))::before,
+:is(.pt-filmstrip, pt-filmstrip)[data-pt-paused]:not(.pt-filmstrip--scrub, [scrub]:not([scrub="false"]))::after {
   animation-play-state: paused;
 }
 
@@ -1084,7 +1134,8 @@ pt-frame[clip] {
   aspect-ratio: auto;
   container-type: size;
 }
-:is(.pt-filmstrip--cover, pt-filmstrip[fit="cover"])::before {
+:is(.pt-filmstrip--cover, pt-filmstrip[fit="cover"])::before,
+.pt-filmstrip--crossfade:is(.pt-filmstrip--cover, pt-filmstrip[fit="cover"])::after {
   inset: auto;
   left: calc(var(--pt-focus-x, 0.5) * 100%);
   top: calc(var(--pt-focus-y, 0.5) * 100%);
@@ -1121,6 +1172,30 @@ pt-frame[clip] {
     animation-range: var(--pt-scrub-range, cover), var(--pt-scrub-range, cover), var(--pt-scrub-range, cover);
     animation-fill-mode: both, both, both;
   }
+  .pt-filmstrip--crossfade:is(.pt-filmstrip--scrub, pt-filmstrip[scrub]:not([scrub="false"]))::before,
+  .pt-filmstrip--crossfade:is(.pt-filmstrip--scrub, pt-filmstrip[scrub]:not([scrub="false"]))::after {
+    animation-duration: auto, auto;
+    animation-iteration-count: 1, var(--pt-loops, 1);
+    animation-timeline:
+      var(--pt-scrub-timeline, var(--_pt-ctx-timeline, --pt-filmstrip)),
+      var(--pt-scrub-timeline, var(--_pt-ctx-timeline, --pt-filmstrip));
+    animation-range: var(--pt-scrub-range, cover), var(--pt-scrub-range, cover);
+    animation-fill-mode: both, both;
+  }
+  /* When jitter-fps is explicitly set on a scrubbed strip, keep jitter boiling on the clock */
+  .pt-filmstrip--jitter-clock:is(.pt-filmstrip--scrub, pt-filmstrip[scrub]:not([scrub="false"])):not(.pt-filmstrip--crossfade):not(.pt-filmstrip--grid)::before {
+    animation-duration: auto, calc(var(--_pt-jitter-length, 17) / var(--pt-jitter-fps, 12) * 1s);
+    animation-iteration-count: var(--pt-loops, 1), infinite;
+    animation-timeline: var(--pt-scrub-timeline, var(--_pt-ctx-timeline, --pt-filmstrip)), auto;
+  }
+  .pt-filmstrip--jitter-clock.pt-filmstrip--crossfade:is(.pt-filmstrip--scrub, pt-filmstrip[scrub]:not([scrub="false"]))::before,
+  .pt-filmstrip--jitter-clock.pt-filmstrip--crossfade:is(.pt-filmstrip--scrub, pt-filmstrip[scrub]:not([scrub="false"]))::after {
+    animation-duration: auto, calc(var(--_pt-jitter-length, 17) / var(--pt-jitter-fps, 12) * 1s);
+    animation-iteration-count: 1, infinite;
+    animation-timeline:
+      var(--pt-scrub-timeline, var(--_pt-ctx-timeline, --pt-filmstrip)),
+      auto;
+  }
 }
 
 /* Safari/WebKit doesn't animate background-position on scroll timelines (and a
@@ -1130,12 +1205,24 @@ pt-frame[clip] {
   animation: none !important;
   background-position: var(--_pt-scrub-x, 0%) var(--_pt-scrub-y, 0%);
 }
+.pt-filmstrip--scrub-js.pt-filmstrip--crossfade::before {
+  opacity: calc(1 - var(--_pt-scrub-mix, 0));
+}
+.pt-filmstrip--scrub-js.pt-filmstrip--crossfade::after {
+  animation: none !important;
+  background-position: var(--_pt-scrub-next-x, 0%) var(--_pt-scrub-next-y, 0%);
+  opacity: var(--_pt-scrub-mix, 0);
+}
 
 @media (prefers-reduced-motion: reduce) {
   :is(.pt-filmstrip, pt-filmstrip)::before {
     animation: none;
+    opacity: 1;
     background-position-x: var(--_pt-still-x, 0%);
     background-position-y: var(--_pt-still-y, calc(var(--pt-still, 0) / max(1, var(--pt-frames, 1) - 1) * 100%));
+  }
+  .pt-filmstrip--crossfade::after {
+    display: none;
   }
 }
 

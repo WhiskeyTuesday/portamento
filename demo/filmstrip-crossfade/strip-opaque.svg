@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="2160" viewBox="0 0 480 2160">
+<rect x="0" y="0" width="480" height="360" fill="#1b3b5c"/>
+<circle cx="335.0" cy="180.0" r="92" fill="#f4a261" opacity="0.88"/>
+<g transform="translate(240.0,180.0) rotate(0)"><rect x="-68" y="-68" width="136" height="136" rx="14" fill="none" stroke="#e9c46a" stroke-width="10"/></g>
+<text x="240.0" y="202.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="64" font-weight="700" fill="#e9c46a">01</text>
+<rect x="0" y="360" width="480" height="360" fill="#264653"/>
+<circle cx="283.1" cy="597.9" r="92" fill="#2a9d8f" opacity="0.88"/>
+<g transform="translate(240.0,540.0) rotate(30)"><rect x="-68" y="-68" width="136" height="136" rx="14" fill="none" stroke="#f4f1ea" stroke-width="10"/></g>
+<text x="240.0" y="562.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="64" font-weight="700" fill="#f4f1ea">02</text>
+<rect x="0" y="720" width="480" height="360" fill="#6d2e46"/>
+<circle cx="184.1" cy="952.6" r="92" fill="#e76f51" opacity="0.88"/>
+<g transform="translate(240.0,900.0) rotate(60)"><rect x="-68" y="-68" width="136" height="136" rx="14" fill="none" stroke="#f4d35e" stroke-width="10"/></g>
+<text x="240.0" y="922.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="64" font-weight="700" fill="#f4d35e">03</text>
+<rect x="0" y="1080" width="480" height="360" fill="#2b2d42"/>
+<circle cx="146.2" cy="1249.7" r="92" fill="#8d99ae" opacity="0.88"/>
+<g transform="translate(240.0,1260.0) rotate(90)"><rect x="-68" y="-68" width="136" height="136" rx="14" fill="none" stroke="#ef233c" stroke-width="10"/></g>
+<text x="240.0" y="1282.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="64" font-weight="700" fill="#ef233c">04</text>
+<rect x="0" y="1440" width="480" height="360" fill="#1f4e3d"/>
+<circle cx="210.8" cy="1558.1" r="92" fill="#80ed99" opacity="0.88"/>
+<g transform="translate(240.0,1620.0) rotate(120)"><rect x="-68" y="-68" width="136" height="136" rx="14" fill="none" stroke="#f8f9fa" stroke-width="10"/></g>
+<text x="240.0" y="1642.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="64" font-weight="700" fill="#f8f9fa">05</text>
+<rect x="0" y="1800" width="480" height="360" fill="#4a2545"/>
+<circle cx="307.3" cy="1934.1" r="92" fill="#ff9f1c" opacity="0.88"/>
+<g transform="translate(240.0,1980.0) rotate(150)"><rect x="-68" y="-68" width="136" height="136" rx="14" fill="none" stroke="#cbf3f0" stroke-width="10"/></g>
+<text x="240.0" y="2002.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="64" font-weight="700" fill="#cbf3f0">06</text>
+</svg>

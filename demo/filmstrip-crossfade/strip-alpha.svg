@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="2400" viewBox="0 0 400 2400">
+<polygon points="348.0,200.0 255.0,240.0 245.7,340.8 179.0,264.7 80.3,287.0 132.0,200.0 80.3,113.0 179.0,135.3 245.7,59.2 255.0,160.0" fill="#e63946" stroke="#111" stroke-width="6"/>
+<circle cx="200.0" cy="200.0" r="42" fill="#faf6ee" stroke="#111" stroke-width="5"/>
+<text x="200.0" y="212.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#111">1</text>
+<polygon points="336.3,657.6 241.0,654.2 218.2,746.9 173.5,662.6 81.9,689.2 132.5,608.4 63.7,542.4 159.0,545.8 181.8,453.1 226.5,537.4 318.1,510.8 267.5,591.6" fill="#f4a261" stroke="#111" stroke-width="6"/>
+<circle cx="200.0" cy="600.0" r="42" fill="#faf6ee" stroke="#111" stroke-width="5"/>
+<text x="200.0" y="612.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#111">2</text>
+<polygon points="303.1,1106.2 221.5,1064.5 181.3,1146.8 163.0,1057.0 73.5,1076.9 132.3,1006.6 61.0,949.1 152.6,951.2 153.2,859.6 208.6,932.5 280.6,875.8 258.1,964.7 347.3,985.6 263.8,1023.4" fill="#2a9d8f" stroke="#111" stroke-width="6"/>
+<circle cx="200.0" cy="1000.0" r="42" fill="#faf6ee" stroke="#111" stroke-width="5"/>
+<text x="200.0" y="1012.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#111">3</text>
+<polygon points="253.6,1537.9 198.5,1468.0 140.4,1535.5 150.9,1447.0 62.1,1453.6 132.0,1398.5 64.5,1340.4 153.0,1350.9 146.4,1262.1 201.5,1332.0 259.6,1264.5 249.1,1353.0 337.9,1346.4 268.0,1401.5 335.5,1459.6 247.0,1449.1" fill="#457b9d" stroke="#111" stroke-width="6"/>
+<circle cx="200.0" cy="1400.0" r="42" fill="#faf6ee" stroke="#111" stroke-width="5"/>
+<text x="200.0" y="1412.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#111">4</text>
+<polygon points="195.7,1947.9 174.9,1863.2 101.6,1910.5 140.1,1832.3 53.6,1821.4 133.4,1786.2 74.0,1722.3 157.8,1746.7 153.5,1659.5 202.0,1732.0 254.7,1662.5 245.2,1749.2 330.3,1729.8 267.3,1790.2 344.9,1829.9 257.9,1835.7 291.8,1916.1 221.4,1864.6" fill="#9b5de5" stroke="#111" stroke-width="6"/>
+<circle cx="200.0" cy="1800.0" r="42" fill="#faf6ee" stroke="#111" stroke-width="5"/>
+<text x="200.0" y="1812.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#111">5</text>
+<polygon points="138.4,2334.6 154.0,2250.1 71.1,2272.7 133.3,2213.5 53.0,2183.0 138.2,2171.7 91.0,2099.8 166.6,2140.8 170.7,2054.9 207.8,2132.4 261.6,2065.4 246.0,2149.9 328.9,2127.3 266.7,2186.5 347.0,2217.0 261.8,2228.3 309.0,2300.2 233.4,2259.2 229.3,2345.1 192.2,2267.6" fill="#f15bb5" stroke="#111" stroke-width="6"/>
+<circle cx="200.0" cy="2200.0" r="42" fill="#faf6ee" stroke="#111" stroke-width="5"/>
+<text x="200.0" y="2212.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#111">6</text>
+</svg>
