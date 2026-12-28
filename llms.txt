@@ -117,7 +117,8 @@ README: https://portamento.drewschorno.com/README.md
 ```html
 <pt-frame scene style="clip-path: inset(0)">
   <pt-layer pinned style="opacity: 1; z-index: -1">
-    <pt-filmstrip src="grid.webp" frames="24" columns="4" scrub fit="cover" style="width: 100vw; height: 100lvh"></pt-filmstrip>
+    <!-- Use scrub-range="contain" so frame 1..N play while the scene fills the viewport -->
+    <pt-filmstrip src="grid.webp" frames="24" columns="4" scrub scrub-range="contain" crossfade fit="cover" style="width: 100vw; height: 100lvh"></pt-filmstrip>
   </pt-layer>
   <pt-layer cols="2..10" align-y="0.5" min-height="220lvh">
     <p>Scrolling through this 220lvh runway scrubs all 24 frames.</p>

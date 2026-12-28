@@ -193,13 +193,14 @@ Put animation props on `<pt-anim>` or directly on any `<pt-layer>`:
 Plays a vertical strip or 2D sprite grid (`columns`) in pure CSS and automatically pauses off-screen:
 
 ```html
-<!-- Shuffled non-repeating loop with subtle flipbook gate weave -->
-<pt-filmstrip src="letters.jpg" frames="9" fps="6" shuffle="3" jitter></pt-filmstrip>
+<!-- Shuffled non-repeating loop with crossfade and decoupled 12fps flipbook gate weave -->
+<pt-filmstrip src="letters.jpg" frames="9" fps="2" crossfade="0.5" shuffle="3" jitter jitter-fps="12"></pt-filmstrip>
 
-<!-- 6×6 sprite grid scrubbed directly by scroll inside a pinned scene -->
+<!-- 6×6 sprite grid scrubbed directly by scroll inside a pinned scene
+     (use scrub-range="contain" so frame 1..N play while the scene fills the viewport) -->
 <pt-frame scene clip min-height="260lvh">
   <pt-layer pinned>
-    <pt-filmstrip src="sequence-grid.webp" frames="36" columns="6" fit="cover" scrub></pt-filmstrip>
+    <pt-filmstrip src="sequence-grid.webp" frames="36" columns="6" fit="cover" scrub scrub-range="contain" crossfade></pt-filmstrip>
   </pt-layer>
 </pt-frame>
 ```
