@@ -1,7 +1,9 @@
 export { filmstrip, FILMSTRIP_KEYS } from "./filmstrip.js";
 export type { FilmstripOptions } from "./filmstrip.js";
+export { scrollNag, SCROLL_NAG_KEYS } from "./scroll-nag.js";
+export type { ScrollNagOptions } from "./scroll-nag.js";
 
-/** Defines <pt-frame>, <pt-row>, <pt-layer>, <pt-anim> and <pt-filmstrip>. Runs on import. */
+/** Defines <pt-frame>, <pt-row>, <pt-layer>, <pt-anim>, <pt-filmstrip> and <pt-scroll-nag>. Runs on import. */
 export function defineElements(): void;
 
 declare global {
@@ -11,6 +13,7 @@ declare global {
     "pt-layer": HTMLElement;
     "pt-anim": HTMLElement;
     "pt-filmstrip": HTMLElement;
+    "pt-scroll-nag": HTMLElement;
   }
 }
 

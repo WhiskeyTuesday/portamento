@@ -2,6 +2,7 @@
 // For Text and Surface, import from "portamento/react/text". Docs: README.md.
 import { createElement, useEffect, useRef } from "react";
 import { FILMSTRIP_KEYS, filmstrip } from "../filmstrip.js";
+import { SCROLL_NAG_KEYS, scrollNag } from "../scroll-nag.js";
 import {
   ANIM_KEYS,
   FRAME_KEYS,
@@ -155,4 +156,26 @@ export function Filmstrip({ as = "div", ...props }) {
     handle.current?.update(options);
   }, [key]);
   return createElement(as, { ...rest, ref });
+}
+
+/** Fixed bottom-center scroll nudge that appears after a delay at the top of a scrollable page (see <pt-scroll-nag>). */
+export function ScrollNag({ as = "div", children, ...props }) {
+  const [options, rest] = pick(props, SCROLL_NAG_KEYS);
+  const ref = useRef(null);
+  const handle = useRef(null);
+  const key = JSON.stringify(options);
+  const last = useRef(key);
+  useEffect(() => {
+    handle.current = scrollNag(ref.current, options);
+    return () => {
+      handle.current.destroy();
+      handle.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    if (last.current === key) return;
+    last.current = key;
+    handle.current?.update(options);
+  }, [key]);
+  return createElement(as, { ...rest, ref }, children);
 }

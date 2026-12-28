@@ -1,0 +1,81 @@
+/*
+ * ScrollNag: a fixed bottom-center tab that gently nudges the reader to scroll
+ * after a delay if they're still at the top of a scrollable page, and slides
+ * away as soon as they start scrolling.
+ *
+ *   --pt-nag-bg         tab background (#222)
+ *   --pt-nag-color      text & chevron color (#fff)
+ *   --pt-nag-padding-x  horizontal padding (1.5rem)
+ *   --pt-nag-padding-y  vertical padding (0.75rem)
+ *   --pt-nag-gutter     gap between label and arrows (0.75rem)
+ *   --pt-nag-arrow      chevron size (0.4rem)
+ *   --pt-nag-duration   slide-in / slide-out transition duration (1000ms)
+ *   --pt-nag-z          z-index (10000)
+ */
+
+:is(.pt-scroll-nag, pt-scroll-nag) {
+  --_pt-nag-px: var(--pt-nag-padding-x, 1.5rem);
+  --_pt-nag-py: var(--pt-nag-padding-y, 0.75rem);
+  --_pt-nag-gutter: var(--pt-nag-gutter, 0.75rem);
+  --_pt-nag-arrow: var(--pt-nag-arrow, 0.4rem);
+  background: var(--pt-nag-bg, #222);
+  color: var(--pt-nag-color, #fff);
+  text-decoration: none;
+  padding: var(--_pt-nag-py)
+    calc(var(--_pt-nag-px) + var(--_pt-nag-gutter) + var(--_pt-nag-arrow))
+    var(--_pt-nag-py) var(--_pt-nag-px);
+  display: block;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  opacity: 1;
+  transition:
+    translate var(--pt-nag-duration, 1000ms) ease,
+    opacity var(--pt-nag-duration, 1000ms) ease;
+  z-index: var(--pt-nag-z, 10000);
+  pointer-events: none;
+  user-select: none;
+}
+
+:is(.pt-scroll-nag, pt-scroll-nag):not([data-pt-visible]) {
+  translate: -50% 100%;
+  opacity: 0;
+}
+
+.pt-scroll-nag__arrow {
+  width: var(--_pt-nag-arrow, 0.4rem);
+  height: var(--_pt-nag-arrow, 0.4rem);
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  rotate: 45deg;
+  position: absolute;
+  left: auto;
+  right: var(--_pt-nag-px, 1.5rem);
+  top: 50%;
+  translate: 0 -50%;
+  animation: var(--_pt-arrow-duration, 750ms) ease infinite pt-scroll-nag both;
+}
+
+@keyframes pt-scroll-nag {
+  0% {
+    translate: 0 -30%;
+  }
+  100% {
+    translate: 0 -150%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.pt-scroll-nag, pt-scroll-nag) {
+    transition: opacity 200ms ease;
+  }
+  .pt-scroll-nag__arrow {
+    animation: none;
+    translate: 0 -65%;
+  }
+  .pt-scroll-nag__arrow:nth-of-type(n + 2) {
+    display: none;
+  }
+}

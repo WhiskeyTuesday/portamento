@@ -2,6 +2,7 @@ import { SvelteComponent } from "svelte";
 import type { Action } from "svelte/action";
 import type { HTMLAttributes } from "svelte/elements";
 import type { FilmstripOptions } from "../filmstrip.js";
+import type { ScrollNagOptions } from "../scroll-nag.js";
 import type {
   AnimOptions,
   FrameOptions,
@@ -62,3 +63,13 @@ export type FilmstripProps = FilmstripOptions &
 export class Filmstrip extends SvelteComponent<FilmstripProps> {}
 export const filmstrip: Action<HTMLElement, FilmstripOptions | undefined>;
 export type { FilmstripOptions };
+
+export type ScrollNagProps = ScrollNagOptions &
+  Omit<HTMLAttributes<HTMLElement>, keyof ScrollNagOptions | "class" | "style"> & {
+    as?: keyof HTMLElementTagNameMap;
+    class?: string;
+    style?: string;
+  };
+export class ScrollNag extends SvelteComponent<ScrollNagProps> {}
+export const scrollNag: Action<HTMLElement, ScrollNagOptions | undefined>;
+export type { ScrollNagOptions };

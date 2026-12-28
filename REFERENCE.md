@@ -14,9 +14,10 @@ Complete reference for every Portamento component, option, CSS custom property, 
 6. [`<pt-row>` / `Row` / `.pt-row`](#6-pt-row--row--pt-row)
 7. [`<pt-anim>` / `Anim` / `.pt-anim` / `anim()`](#7-pt-anim--anim--pt-anim--anim)
 8. [`<pt-filmstrip>` / `Filmstrip` / `filmstrip()`](#8-pt-filmstrip--filmstrip--filmstrip)
-9. [`<pt-text>` / `Text` / `text()`](#9-pt-text--text--text)
-10. [`<pt-surface>` / `Surface` / `surface()`](#10-pt-surface--surface--surface)
-11. [JavaScript Helpers & Package Entry Points](#11-javascript-helpers--package-entry-points)
+9. [`<pt-scroll-nag>` / `ScrollNag` / `scrollNag()`](#9-pt-scroll-nag--scrollnag--scrollnag)
+10. [`<pt-text>` / `Text` / `text()`](#10-pt-text--text--text)
+11. [`<pt-surface>` / `Surface` / `surface()`](#11-pt-surface--surface--surface)
+12. [JavaScript Helpers & Package Entry Points](#12-javascript-helpers--package-entry-points)
 
 ---
 
@@ -31,6 +32,7 @@ Every Portamento component is available in four equivalent forms:
 | `<pt-row>` | `<Row>` | `<Row>` | `.pt-row` |
 | `<pt-anim>` | `<Anim>` / `anim()` | `<Anim>` | `.pt-anim` |
 | `<pt-filmstrip>` | `<Filmstrip>` | `<Filmstrip>` | `.pt-filmstrip` + `filmstrip()` |
+| `<pt-scroll-nag>` | `<ScrollNag>` | `<ScrollNag>` | `.pt-scroll-nag` + `scrollNag()` |
 | `<pt-text>` | `<Text>` (`portamento/react/text`) | `<Text>` (`portamento/svelte/text`) | `text()` (`portamento/text`) |
 | `<pt-surface>` | `<Surface>` (`portamento/react/text`) | `<Surface>` (`portamento/svelte/text`) | `surface()` (`portamento/text`) |
 
@@ -327,7 +329,38 @@ Plays a sprite sheet (vertical strip or 2D grid) on a clock (`fps`), shuffled vi
 
 ---
 
-## 9. `<pt-text>` / `Text` / `text()`
+## 9. `<pt-scroll-nag>` / `ScrollNag` / `scrollNag()`
+
+Fixed bottom-center scroll nudge with three cascading animated chevrons. Waits `delay` before appearing (only if the document is taller than the viewport and `window.scrollY <= threshold`), slides away the instant the user scrolls, and simplifies gracefully under `prefers-reduced-motion: reduce`.
+
+### Options
+
+| React / Svelte Prop | HTML Attribute | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `delay` | `delay` | `number \| string` | `3000` | Delay before showing (`3000`, `"3s"`, `"1500ms"`). |
+| `threshold` | `threshold` | `number \| string` | `0` | Maximum `window.scrollY` (in px) still treated as "at the top". |
+| `label` | `label` | `string` | `"Scroll"` | Fallback label text when the element has no child content. |
+
+### CSS Custom Properties
+
+| CSS Variable | Default | Description |
+| --- | --- | --- |
+| `--pt-nag-bg` | `#222` | Tab background color |
+| `--pt-nag-color` | `#fff` | Label and chevron color |
+| `--pt-nag-padding-x` | `1.5rem` | Horizontal padding |
+| `--pt-nag-padding-y` | `0.75rem` | Vertical padding |
+| `--pt-nag-gutter` | `0.75rem` | Gap between label and chevron column |
+| `--pt-nag-arrow` | `0.4rem` | Chevron width/height |
+| `--pt-nag-duration` | `1000ms` | Slide-in and slide-out transition duration |
+| `--pt-nag-z` | `10000` | Stacking `z-index` |
+
+```html
+<pt-scroll-nag delay="3s">Scroll</pt-scroll-nag>
+```
+
+---
+
+## 10. `<pt-text>` / `Text` / `text()`
 
 Typography scale, per-line hand-drawn/tape/paper strokes (measured per wrapped line, nine-sliced, never repeated on adjacent lines), scroll-driven reveals, and printed-ink filtering.
 
@@ -358,7 +391,7 @@ Import via `portamento/text`, `portamento/react/text`, or `portamento/svelte/tex
 
 ---
 
-## 10. `<pt-surface>` / `Surface` / `surface()`
+## 11. `<pt-surface>` / `Surface` / `surface()`
 
 Tactile block surface behind an entire passage or card — torn or scissor-cut patina paper sheets, layered masking tape, or custom nine-slice images, dynamically cropped across four corners as the container resizes.
 
@@ -379,7 +412,7 @@ Tactile block surface behind an entire passage or card — torn or scissor-cut p
 
 ---
 
-## 11. JavaScript Helpers & Package Entry Points
+## 12. JavaScript Helpers & Package Entry Points
 
 ### Runtime Helpers
 
@@ -391,10 +424,11 @@ Tactile block surface behind an entire passage or card — torn or scissor-cut p
 | `defineWidths` | `portamento/elements`, `/react`, `/svelte` | `(widths: Record<string, number>) => void` | Registers named viewport widths usable in fluid stops, `stackBelow`, and `fullWidthBelow` |
 | `setPackBase` | `portamento/text`, `/react/text`, `/svelte/text` | `(url: string) => void` | Sets base URL (ending in `/`) where `packs/` are served if hosted separately |
 | `filmstrip` | `portamento/elements`, `/react`, `/svelte` | `(node, opts) => { update, destroy }` | Imperative filmstrip controller |
+| `scrollNag` | `portamento/elements`, `/standalone`, `/svelte` | `(node, opts) => { update, destroy }` | Imperative scroll-nag controller |
 | `text` / `surface` | `portamento/text` | `(node, opts) => { update, destroy }` | Imperative text stroke / surface controllers |
 | `packStrokes` / `imageStrokes` | `portamento/strokes` | `(urlOrList, opts?) => Promise<Stroke[]>` | Low-level stroke loaders |
 | `inkFilter` | `portamento/text` | `(fontSize: number, strength?: number) => string` | Generates SVG printed-ink filter URL for a given font size |
 
 ### Package Exports (`package.json`)
 
-`portamento` (core CSS), `portamento/layout.css`, `portamento/scene.css`, `portamento/anim.css`, `portamento/filmstrip.css`, `portamento/typography.css`, `portamento/paper.css`, `portamento/bundle.css`, `portamento/elements`, `portamento/text`, `portamento/react`, `portamento/react/text`, `portamento/svelte`, `portamento/svelte/text`, `portamento/standalone`, `portamento/fallback`, `portamento/anchor`, `portamento/markers`, `portamento/strokes`.
+`portamento` (core CSS), `portamento/layout.css`, `portamento/scene.css`, `portamento/anim.css`, `portamento/filmstrip.css`, `portamento/scroll-nag.css`, `portamento/typography.css`, `portamento/paper.css`, `portamento/bundle.css`, `portamento/elements`, `portamento/text`, `portamento/react`, `portamento/react/text`, `portamento/svelte`, `portamento/svelte/text`, `portamento/standalone`, `portamento/fallback`, `portamento/anchor`, `portamento/markers`, `portamento/strokes`.

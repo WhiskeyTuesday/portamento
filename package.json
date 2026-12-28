@@ -22,6 +22,7 @@
     "./layout.css": "./src/layout.css",
     "./scene.css": "./src/scene.css",
     "./filmstrip.css": "./src/filmstrip.css",
+    "./scroll-nag.css": "./src/scroll-nag.css",
     "./typography.css": "./src/typography.css",
     "./paper.css": "./src/paper.css",
     "./fallback": {

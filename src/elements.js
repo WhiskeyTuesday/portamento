@@ -1,14 +1,16 @@
-// Custom elements: <pt-frame>, <pt-row>, <pt-layer>, <pt-anim>, <pt-filmstrip>. Docs: README.md.
+// Custom elements: <pt-frame>, <pt-row>, <pt-layer>, <pt-anim>, <pt-filmstrip>, <pt-scroll-nag>. Docs: README.md.
 import {
   ANIM_KEYS, FRAME_KEYS, LAYER_ANIM_KEYS, LAYER_KEYS, ROW_KEYS,
   animChannels, checkLayerConflicts, hasMappedCols, observeSlowLayer, slowParallaxMode, staticTransforms, toVars,
 } from "./props.js";
 import { FILMSTRIP_KEYS, filmstrip } from "./filmstrip.js";
+import { SCROLL_NAG_KEYS, scrollNag } from "./scroll-nag.js";
 
 const LAYER_ALL_KEYS = [...LAYER_KEYS, ...LAYER_ANIM_KEYS];
 
 export { defineWidths } from "./props.js";
 export { filmstrip, FILMSTRIP_KEYS } from "./filmstrip.js";
+export { scrollNag, SCROLL_NAG_KEYS } from "./scroll-nag.js";
 
 const toAttr = (key) => key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 
@@ -239,8 +241,29 @@ export function defineElements() {
     }
   }
 
+  class PtScrollNag extends HTMLElement {
+    static observedAttributes = observing(SCROLL_NAG_KEYS);
+    #nag = null;
+    options() {
+      const o = {};
+      for (const [attr, key] of attrMap(SCROLL_NAG_KEYS)) if (this.hasAttribute(attr)) o[key] = this.getAttribute(attr);
+      return o;
+    }
+    connectedCallback() {
+      this.#nag = scrollNag(this, this.options());
+    }
+    attributeChangedCallback() {
+      this.#nag?.update(this.options());
+    }
+    disconnectedCallback() {
+      this.#nag?.destroy();
+      this.#nag = null;
+    }
+  }
+
   for (const [name, ctor] of [
     ["pt-filmstrip", PtFilmstrip],
+    ["pt-scroll-nag", PtScrollNag],
     ["pt-frame", PtFrame],
     ["pt-row", PtRow],
     ["pt-layer", PtLayer],

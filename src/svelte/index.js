@@ -9,6 +9,8 @@ export { default as Row } from "./Row.svelte";
 export { default as Anim } from "./Anim.svelte";
 export { default as Filmstrip } from "./Filmstrip.svelte";
 export { filmstrip } from "../filmstrip.js";
+export { default as ScrollNag } from "./ScrollNag.svelte";
+export { scrollNag } from "../scroll-nag.js";
 
 export function anim(node, options = {}) {
   let applied = [];

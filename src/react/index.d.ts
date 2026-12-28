@@ -1,5 +1,6 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactElement, ReactNode } from "react";
 import type { FilmstripOptions } from "../filmstrip.js";
+import type { ScrollNagOptions } from "../scroll-nag.js";
 import type {
   AnimOptions,
   FrameOptions,
@@ -78,3 +79,11 @@ export type FilmstripProps = FilmstripOptions &
   };
 export function Filmstrip(props: FilmstripProps): ReactElement;
 export type { FilmstripOptions };
+
+export type ScrollNagProps = ScrollNagOptions &
+  Omit<HTMLAttributes<HTMLElement>, keyof ScrollNagOptions> & {
+    as?: ElementType;
+    children?: ReactNode;
+  };
+export function ScrollNag(props: ScrollNagProps): ReactElement;
+export type { ScrollNagOptions };

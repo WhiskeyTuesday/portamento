@@ -36,7 +36,7 @@ README: https://portamento.drewschorno.com/README.md
 </html>
 ```
 
-## Primitives (4 Core + 3 Optional)
+## Primitives (4 Core + 4 Optional)
 
 ### Core
 - `<pt-frame>` — A section / scene container.
@@ -59,8 +59,9 @@ README: https://portamento.drewschorno.com/README.md
 
 ### Optional Extras
 - `<pt-filmstrip src="..." frames="8" fps="10" fit="cover">` — Sprite-sheet animation. Add `scrub` to play frames with scroll (`columns="4"` for grids), `shuffle` for non-repeating flicker, `jitter` for subtle hand-drawn shake.
+- `<pt-scroll-nag delay="3s">Scroll</pt-scroll-nag>` — Fixed bottom-center scroll nudge with cascading chevrons; waits `delay` (`3000`/`"3s"`), appears only when the page is scrollable and `scrollY <= threshold` (`0`), and slides away as soon as the reader scrolls. Style via `--pt-nag-bg`, `--pt-nag-color`, `--pt-nag-duration`.
 - `<pt-text strokes="marker|pen|watercolor|tape|paper" color="#..." stagger="1.2" reveal="wipe|fade|none" ink>` — Gives each wrapped line its own non-repeating brush stroke or paper/tape strip (requires `dist/text.js`).
-- `<pt-surface kind="paper:cream|kraft|washi|newsprint|black|tape" edge="torn|cut" pad="md|lg" reveal="wipe|fade|none">` — Torn/cut paper or masking tape container (requires `dist/text.js`).
+- `<pt-surface kind="paper:cream|kraft|washi|newsprint|black|tape" edge="torn|cut" pad="base|lg|xl|2xl" reveal="wipe|fade|none">` — Torn/cut paper or masking tape container (requires `dist/text.js`).
 
 ## Copy-Paste Recipes
 
@@ -136,6 +137,19 @@ README: https://portamento.drewschorno.com/README.md
 5. **Stacking contexts and `mix-blend-mode`.** `<pt-anim>` creates an isolated stacking context when animating `transform` or `opacity`. Put `blend="multiply"` on the `<pt-layer>` or `<pt-anim>` itself rather than on a child inside it.
 6. **One `range` / `ease` per `<pt-anim>`.** If an element needs two different scroll ranges (e.g. a transform across `cover` and a filter across `exit`), nest two `<pt-anim>` wrappers.
 7. **Always use `lvh` (not `vh`) for scroll runways and pinned heights** so mobile browser chrome expanding/collapsing doesn't cause scroll jumps.
+8. **CORS & pack paths for `<pt-text>` / `<pt-surface>`.** `dist/text.js` fetches `packs/*.json` and stroke/paper images relative to its script URL. When authoring a standalone local HTML file, load from a CORS-enabled CDN (`unpkg.com/portamento`) or serve `packs/` from the same origin (and call `setPackBase("./packs/")` if relocated).
+9. **Line-height inside `<pt-text strokes="...">`.** Avoid tight `line-height` (e.g. `< 1.2`) on tall display fonts inside `<pt-text>` when `clip-text` is enabled (the default), or the stroke mask will slice off ascenders. Give display headings generous `line-height` (or pass `overhang-y="0.25"` / `clip-text="false"`).
+
+## Visual Craft & Anti-Slop (for AI Agents)
+
+Portamento is built for handmade web narratives and multimedia collages, not generic landing pages:
+
+- **Break out of "fullscreen wallpaper + centered tube of text."** Don't make every scene a 100vw photo with a centered text column. Vary layouts across the 12-column grid (`cols="0..8"`, `cols="7..13"`, `<pt-row>`, `overlap`), layer cropped/cutout elements at different `parallax` speeds, and use `blend="multiply|screen"` and slight rotations to build real collage depth.
+- **Avoid generic AI-editorial chrome.** Skip frosted-glass cards (`backdrop-filter: blur`), uppercase pill kickers (`LOCATION · TIME · NOTES`), and overly clean SaaS symmetry. Use `<pt-text strokes="marker|pen|watercolor|tape|paper">` and `<pt-surface kind="paper:..." edge="torn|cut">` so text feels tactile and handmade.
+- **Actually use parallax to separate depth planes.** Don't leave every element scrolling at `1.0`. Put heavy background scraps on slow speeds (`parallax="0.6"`–`0.8`), main reading copy around `1.0`–`1.15`, and foreground cutouts, callouts, or sound motifs on faster speeds (`parallax="1.3"`–`1.55`) so the collage visibly glides past itself as you scroll.
+- **Give beats their own space.** Don't pack multiple emotional turns, tonal flips, or recurring motifs/sound cues into a single text block. Let pivotal lines and recurring motifs own their own dedicated `<pt-layer>` runway (`65lvh–100lvh`).
+- **Use `<pt-filmstrip>` for handmade motion.** You don't need video models—even a lightweight 6–12 frame SVG or hand-drawn sprite sheet with `fps` + `jitter` (ambient flicker) or `scrub` (scroll-driven progression) adds huge life to a scene.
+- **Mix abstract textures with literal imagery.** Not every paragraph needs a literal illustration; high-contrast xeroxed crops, color washes, and abstract fragments often carry mood better.
 
 ## Idiomatic Reference Demos in This Repo
 

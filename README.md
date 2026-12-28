@@ -27,9 +27,9 @@ Write it with **HTML custom elements** (no build step), **Svelte**, **React**, o
 
 ---
 
-## The 4 + 3 primitives
+## The 4 + 4 primitives
 
-Portamento is built around **4 core layout & motion primitives** and **3 optional tactile primitives**:
+Portamento is built around **4 core layout & motion primitives** and **4 optional tactile/narrative primitives**:
 
 | Core | HTML | React / Svelte | CSS class | What it does |
 | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ Portamento is built around **4 core layout & motion primitives** and **3 optiona
 | **Filmstrip** | `<pt-filmstrip>` | `<Filmstrip>` | Plays vertical strips or 2D sprite grids (`columns`) in CSS — loops, `shuffle` (non-repeating Eulerian circuit), `jitter` (flipbook gate weave), or `scrub` driven by scroll. |
 | **Text** | `<pt-text>` | `<Text>` | Type scale + hand-drawn per-line strokes (`marker`, `pen`, `watercolor`, `tape`, `paper:<stock>`) + SVG printed `ink` filter. |
 | **Surface** | `<pt-surface>` | `<Surface>` | Dynamic torn or scissor-cut paper sheets (`white`, `cream`, `newsprint`, `kraft`, `washi`, `watercolor`, `recycled`, `black`) and layered masking tape boxes. |
+| **ScrollNag** | `<pt-scroll-nag>` | `<ScrollNag>` | Fixed bottom-center tab with cascading chevrons that appears after a delay (`delay="3s"`) while the reader is at the top of a scrollable page, then slides away as soon as they scroll. |
 
 ---
 
@@ -123,6 +124,7 @@ Import `portamento` (`src/index.css`) for everything, or only the layers you nee
 | `portamento/anim.css` | `Anim` scroll-driven transforms, filters, opacity, parallax, drift |
 | `portamento/scene.css` | `Frame`, `scene` / `triggered` in-view fades, `clip`, `--pt-progress` |
 | `portamento/filmstrip.css` | `Filmstrip` playback, scrub, and jitter |
+| `portamento/scroll-nag.css` | `ScrollNag` bottom tab & cascading chevron nudge |
 | `portamento/typography.css` | Baseline-grid type & spacing scale (`--pt-text-*`, `--pt-leading-*`, `--pt-space-*`) |
 | `portamento/paper.css` | Seamless paper background classes (`.pt-paper-kraft`, `.pt-paper-newsprint`, …) |
 
@@ -219,6 +221,17 @@ Loaded separately (`portamento/text`, `portamento/react/text`, `portamento/svelt
 ```
 
 Built-in packs: `marker`, `pen`, `watercolor`, `tape`, `paper`, and `paper:<stock>` (`white`, `cream`, `newsprint`, `kraft`, `washi`, `watercolor`, `recycled`, `black`).
+
+### `<pt-scroll-nag>`
+
+Waits `delay` (default `3s`) while the reader is at the top of a scrollable page, then slides up a subtle bottom-center tab with cascading chevrons that disappears the moment they start scrolling:
+
+```html
+<!-- Uses "Scroll" by default, or pass your own label/children -->
+<pt-scroll-nag delay="3s">Scroll</pt-scroll-nag>
+```
+
+Customize with `--pt-nag-bg`, `--pt-nag-color`, `--pt-nag-duration`, `--pt-nag-padding-x`, `--pt-nag-padding-y`, and `--pt-nag-z`.
 
 ---
 
